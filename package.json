@@ -2,11 +2,17 @@
   "name": "dev-hub",
   "version": "1.0.0",
   "description": "Centralized development routine hub",
+  "author": "Lucilvio Lima",
   "main": "electron/main.js",
   "scripts": {
     "start": "electron .",
     "dev": "electron . --dev",
-    "postinstall": "node node_modules/node-pty/scripts/post-install.js"
+    "postinstall": "node node_modules/node-pty/scripts/post-install.js",
+    "rebuild": "electron-rebuild -f -w node-pty",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win",
+    "dist:portable": "electron-builder --win portable",
+    "dist:store": "node scripts/build-store.js"
   },
   "keywords": [
     "electron",
@@ -15,7 +21,8 @@
   "license": "MIT",
   "devDependencies": {
     "@electron/rebuild": "^4.2.0",
-    "electron": "^43.1.0"
+    "electron": "^43.1.0",
+    "electron-builder": "^26.15.3"
   },
   "dependencies": {
     "@xterm/addon-fit": "^0.10.0",
@@ -27,5 +34,54 @@
   },
   "allowScripts": {
     "node-pty@1.2.0-beta.12": true
+  },
+  "build": {
+    "appId": "com.lucilvio.devhub",
+    "productName": "Dev Hub",
+    "copyright": "Copyright © 2026 Lucilvio Lima",
+    "npmRebuild": false,
+    "directories": {
+      "output": "release",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "**/node_modules/node-pty/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Dev Hub"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.${ext}"
+    }
   }
 }

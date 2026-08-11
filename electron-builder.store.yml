@@ -1,0 +1,22 @@
+# Template reference for Microsoft Store packaging.
+# `npm run dist:store` generates a resolved config from store.env via scripts/build-store.js.
+# See docs/microsoft-store.md
+
+appId: com.lucilvio.devhub
+productName: Dev Hub
+directories:
+  output: release
+  buildResources: build-resources
+npmRebuild: false
+win:
+  target: appx
+  icon: assets/icon.ico
+appx:
+  displayName: Dev Hub
+  backgroundColor: "#0f1117"
+  languages:
+    - en-US
+  capabilities:
+    - runFullTrust
+    - internetClient
+  setBuildNumber: true
