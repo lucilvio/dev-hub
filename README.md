@@ -77,6 +77,29 @@ For slightly more verbose Electron logging:
 npm run dev
 ```
 
+### Build a Windows executable
+
+Create an installer and a portable `.exe` in `release/`:
+
+```bash
+npm install
+npm run dist
+```
+
+Outputs:
+
+| File | Description |
+| --- | --- |
+| `Dev Hub-1.0.0-x64.exe` | NSIS installer (choose install folder, Start Menu / desktop shortcuts) |
+| `Dev Hub-1.0.0-portable.exe` | Portable app — no install required |
+
+Unpackaged app folder only (faster for local testing):
+
+```bash
+npm run pack
+```
+
+The build uses `node-pty` prebuilds (`npmRebuild: false`). Rebuilding from source (`npm run rebuild`) needs Visual Studio Build Tools with the Desktop C++ workload.
 ---
 
 ## First-time setup
@@ -166,7 +189,8 @@ dev-hub/
 ├── electron/          # Main process, IPC, Git & Azure integration
 ├── src/               # Renderer UI (HTML, CSS, JS)
 ├── assets/            # App icon
-└── docs/screenshots/  # README images
+├── docs/screenshots/  # README images
+└── release/           # Built Windows installer / portable exe (generated)
 ```
 
 ---
