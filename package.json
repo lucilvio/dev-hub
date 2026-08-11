@@ -11,7 +11,8 @@
     "rebuild": "electron-rebuild -f -w node-pty",
     "pack": "electron-builder --dir",
     "dist": "electron-builder --win",
-    "dist:portable": "electron-builder --win portable"
+    "dist:portable": "electron-builder --win portable",
+    "dist:store": "node scripts/build-store.js"
   },
   "keywords": [
     "electron",
@@ -40,7 +41,8 @@
     "copyright": "Copyright © 2026 Lucilvio Lima",
     "npmRebuild": false,
     "directories": {
-      "output": "release"
+      "output": "release",
+      "buildResources": "build-resources"
     },
     "files": [
       "electron/**/*",

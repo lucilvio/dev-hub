@@ -100,6 +100,19 @@ npm run pack
 ```
 
 The build uses `node-pty` prebuilds (`npmRebuild: false`). Rebuilding from source (`npm run rebuild`) needs Visual Studio Build Tools with the Desktop C++ workload.
+
+### Microsoft Store (AppX)
+
+Build an unsigned AppX package for Partner Center:
+
+```bash
+copy store.env.example store.env
+# Fill APPX_* values from Partner Center → Product Identity
+npm run dist:store
+```
+
+See [docs/microsoft-store.md](docs/microsoft-store.md) for the full Store publishing checklist.
+
 ---
 
 ## First-time setup
@@ -186,11 +199,12 @@ Use the sidebar switcher to create isolated environments. Each workspace keeps i
 
 ```
 dev-hub/
-├── electron/          # Main process, IPC, Git & Azure integration
-├── src/               # Renderer UI (HTML, CSS, JS)
-├── assets/            # App icon
-├── docs/screenshots/  # README images
-└── release/           # Built Windows installer / portable exe (generated)
+├── electron/              # Main process, IPC, Git & Azure integration
+├── src/                   # Renderer UI (HTML, CSS, JS)
+├── assets/                # App icon
+├── build-resources/appx/  # Microsoft Store tile / splash assets
+├── docs/screenshots/      # README images
+└── release/               # Built installers / AppX (generated)
 ```
 
 ---
